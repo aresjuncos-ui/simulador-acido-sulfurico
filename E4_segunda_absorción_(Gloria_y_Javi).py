@@ -869,4 +869,13 @@ Iniciar/Pausar controla el tiempo. Cambia cualquier parametro y presiona Enter o
 
 
 if __name__ == "__main__":
-    App().mainloop()
+    # Botón "Regresar al menú" (archivo compartido boton_menu.py)
+    try:
+        from boton_menu import agregar_boton_menu
+    except ImportError:  # si falta boton_menu.py, el simulador corre igual
+        def agregar_boton_menu(*args, **kwargs):
+            pass
+
+    app = App()
+    agregar_boton_menu(app, "Etapa 4 · Absorción del SO₃")
+    app.mainloop()

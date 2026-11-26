@@ -1,4 +1,4 @@
-3# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 Simulador del convertidor catalítico de SO2 -> SO3 (proceso de contacto)
 =======================================================================
@@ -880,9 +880,17 @@ class SimuladorConvertidor(tk.Frame):
 
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
+    # Botón "Regresar al menú" (archivo compartido boton_menu.py)
+    try:
+        from boton_menu import agregar_boton_menu
+    except ImportError:  # si falta boton_menu.py, el simulador corre igual
+        def agregar_boton_menu(*args, **kwargs):
+            pass
+
     root = tk.Tk()
     root.title("Simulador del convertidor catalítico SO₂ → SO₃")
     root.geometry("1250x760")
     root.configure(bg=BG)
     SimuladorConvertidor(root).pack(fill="both", expand=True, padx=10, pady=10)
+    agregar_boton_menu(root, "Etapa 3 · Oxidación catalítica del SO₂")
     root.mainloop()

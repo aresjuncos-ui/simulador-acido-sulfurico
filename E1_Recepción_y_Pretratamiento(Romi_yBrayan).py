@@ -548,6 +548,14 @@ class App:
 
 
 if __name__ == "__main__":
+    # Botón "Regresar al menú" (archivo compartido boton_menu.py)
+    try:
+        from boton_menu import agregar_boton_menu
+    except ImportError:  # si falta boton_menu.py, el simulador corre igual
+        def agregar_boton_menu(*args, **kwargs):
+            pass
+
     root = tk.Tk()
     App(root)
+    agregar_boton_menu(root, "Etapa 1 · Recepción y pretratamiento")
     root.mainloop()
